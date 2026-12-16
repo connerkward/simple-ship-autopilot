@@ -1,0 +1,45 @@
+{
+  "mod_id": "tradewind_boat_autopilot",
+  "display_name": "Create: Simple Boat Autopilot",
+  "slug": "simple-boat-autopilot",
+  "summary": "/autopilot holds a Small Ships hull on a compass heading or the straight line to a point, so the crew can leave the helm. No pathfinding.",
+  "license_id": "MIT",
+  "version_from": "gradle.properties",
+  "jar": "build/libs/create-boat-autopilot-neoforge-1.21.1-{version}.jar",
+  "client_side": "required",
+  "server_side": "required",
+  "modrinth_categories": [
+    "transportation",
+    "utility"
+  ],
+  "curseforge_categories": [
+    "Server Utility"
+  ],
+  "dependencies": [
+    {
+      "name": "Small Ships",
+      "modrinth": "small-ships",
+      "curseforge": "small-ships",
+      "type": "required"
+    }
+  ],
+  "links": {
+    "source": "https://github.com/connerkward/simple-boat-autopilot",
+    "issues": "https://github.com/connerkward/simple-boat-autopilot/issues"
+  },
+  "listing": {
+    "modrinth": "publish/MODRINTH.md",
+    "changelog": "publish/CHANGELOG.md",
+    "icon": "publish/icon.png",
+    "banner": "publish/banner.png"
+  },
+  "export": {
+    "exclude": [
+      "build/**",
+      "run/**",
+      ".gradle/**",
+      "libs/**"
+    ],
+    "jar_exclude": []
+  }
+}
