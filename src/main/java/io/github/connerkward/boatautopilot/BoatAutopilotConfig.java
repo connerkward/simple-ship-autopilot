@@ -6,20 +6,28 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 public final class BoatAutopilotConfig {
     public static final ModConfigSpec SPEC;
     private static final ModConfigSpec.BooleanValue ENABLED;
+    private static final ModConfigSpec.DoubleValue ARRIVE_RADIUS;
+    private static final ModConfigSpec.IntValue OBSTACLE_LOOKAHEAD;
+    private static final ModConfigSpec.BooleanValue CUT_THROTTLE;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
-        ENABLED = b.comment("/autopilot on|heading <compass>|to <x> <z>|off|status while aboard a Small Ship.",
-                        "Holds a straight course with the helm left empty; any helm input from a driver, grounding, or arrival",
-                        "disengages it. No pathfinding or obstacle avoidance. Off = the command refuses and engaged ships stop steering.",
-                        "(Was features.autopilot in tradewind_small_ships_wind-server.toml before the split.)")
-                .define("enabled", true);
+        ENABLED = b.comment("/autopilot on|nav|heading|to|off|status for Create Aeronautics / Sable ships.",
+                "Off = the command refuses and engaged ships stop steering.").define("enabled", true);
+        ARRIVE_RADIUS = b.comment("Blocks from the destination at which the autopilot counts the ship as arrived, cuts the",
+                "throttle and lets go.").defineInRange("arriveRadius", 16.0, 2.0, 512.0);
+        OBSTACLE_LOOKAHEAD = b.comment("Blocks ahead (scaled up with speed) that are checked for solid terrain in the ship's path.",
+                "A hit disengages the autopilot and cuts the throttle. 0 = no obstacle check (grounding stop still works).")
+                .defineInRange("obstacleLookahead", 24, 0, 128);
+        CUT_THROTTLE = b.comment("Set the ship's Throttle Levers to 0 when the autopilot stops it (arrival, grounding, obstacle).")
+                .define("cutThrottleOnStop", true);
         SPEC = b.build();
     }
 
     private BoatAutopilotConfig() {}
 
-    public static boolean enabled() {
-        try { return ENABLED.get(); } catch (IllegalStateException notLoaded) { return true; }
-    }
+    public static boolean enabled() { try { return ENABLED.get(); } catch (IllegalStateException e) { return true; } }
+    public static double arriveRadius() { try { return ARRIVE_RADIUS.get(); } catch (IllegalStateException e) { return 16.0; } }
+    public static int obstacleLookahead() { try { return OBSTACLE_LOOKAHEAD.get(); } catch (IllegalStateException e) { return 24; } }
+    public static boolean cutThrottle() { try { return CUT_THROTTLE.get(); } catch (IllegalStateException e) { return true; } }
 }

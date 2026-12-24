@@ -1,7 +1,8 @@
 #!/bin/sh
-# Fetch the jar this mod compiles against into libs/ (gitignored, never bundled) and check
-# their SHA-512 (same pins as docs/playtest-1211/core-pins.json):
-#   Small Ships 2.0.2 (All Rights Reserved)  - compile-only
+# Fetch the jars this mod compiles against into libs/ (gitignored, never committed, never bundled), SHA-512 checked:
+#   Create 6.0.10 (MIT), Sable 2.0.6 (PolyForm Shield 1.0.0), Create Aeronautics bundled 1.3.3 (code MIT, assets All Rights Reserved;
+#   it carries Create Simulated, which holds the Navigation Table and Steering Wheel). Nested jars (flywheel, ponder, registrate,
+#   sable companion, veil, simulated) are unpacked next to them so javac can resolve every signature. Compile-only.
 set -eu
 DIR="$(cd "$(dirname "$0")/.." && pwd)"
 mkdir -p "$DIR/libs"
@@ -18,6 +19,24 @@ fetch() { # name url sha512
   echo "ok: $OUT (sha512 verified)"
 }
 
-fetch smallships-neoforge-1.21.1-2.0.2.jar \
-  "https://cdn.modrinth.com/data/rGWEHQrP/versions/2iLK0Wz6/smallships-neoforge-1.21.1-2.0.2.jar" \
-  3ca7ec4a9f6800a5e9f90cb273e8495c5919c2d9a0707160a1d4391fa11c5525e3f76038f877023929d3e3104b3df79e8afc1138de0f7df64530649cb3b76d20
+fetch create-1.21.1-6.0.10.jar \
+  "https://cdn.modrinth.com/data/LNytGWDc/versions/UjX6dr61/create-1.21.1-6.0.10.jar" \
+  11cc8fc049d2f67f6548c7abfada6b82a3adb5c7ca410a742de04bbca76e03862c518721b88d806f6e6d768a4d68531fdb903a85859b25d1484d550cc7bafd4b
+fetch sable-neoforge-1.21.1-2.0.6.jar \
+  "https://cdn.modrinth.com/data/T9PomCSv/versions/fg9dTRz9/sable-neoforge-1.21.1-2.0.6.jar" \
+  76d293ce751a01cb9c095a3659b0a41e03e005480bc9d76dfdc73ec7c2eabf7923740c7b077921d42616673c496cd5143569f2085ddcebe174fd91d81e2a04b8
+fetch create-aeronautics-bundled-1.21.1-1.3.3.jar \
+  "https://cdn.modrinth.com/data/oWaK0Q19/versions/demX2roU/create-aeronautics-bundled-1.21.1-1.3.3.jar" \
+  e28026fd6447b997f2c9b81c1d939094cf26c5c8572c6194b65282106f17257729efaecec670d0f2c84c6d7b2160102b08abb4e5822cf0fc01a4f4c74e5640a8
+
+# Unpack nested jars (jar-in-jar) once.
+NEST="$DIR/libs/nested"
+if [ ! -f "$NEST/.done" ]; then
+  rm -rf "$NEST"; mkdir -p "$NEST"
+  for J in create-1.21.1-6.0.10 sable-neoforge-1.21.1-2.0.6 create-aeronautics-bundled-1.21.1-1.3.3; do
+    unzip -qjo "$DIR/libs/$J.jar" 'META-INF/jarjar/*.jar' -d "$NEST" || true
+  done
+  # the Aeronautics bundle nests simulated/aeronautics/offroad; they hold only what we touch (simulated)
+  touch "$NEST/.done"
+fi
+echo "ok: nested jars in $NEST"

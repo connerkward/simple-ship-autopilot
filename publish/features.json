@@ -1,0 +1,96 @@
+{
+  "mod": "create-boat-autopilot",
+  "features": [
+    {
+      "id": "hold-heading",
+      "name": "Hold a compass heading with /autopilot heading",
+      "stage": "agent-tested",
+      "evidence": "unit tests CourseHoldTest (demand, wrap, compass); wheel-demand math only. Live ships floated and steered via the rudder but never sailed (docs/INCIDENTS.md 2026-12-16 retest), so end-to-end heading hold is unproven",
+      "by": "agent",
+      "date": "2026-12-17",
+      "source": ""
+    },
+    {
+      "id": "nav-to-marker",
+      "name": "Steer to the map marker, compass or lodestone in the Navigation Table with /autopilot nav",
+      "stage": "built",
+      "evidence": "engaged on a floating ship in the 2026-12-16 water test but ship never moved; unproven (docs/INCIDENTS.md)",
+      "by": "agent",
+      "date": "2026-12-17",
+      "source": ""
+    },
+    {
+      "id": "fly-to-coordinates",
+      "name": "Go to coordinates with /autopilot to x z",
+      "stage": "built",
+      "evidence": "",
+      "by": "agent",
+      "date": "2026-12-17",
+      "source": ""
+    },
+    {
+      "id": "arrival-stop",
+      "name": "Cut the throttle on arrival",
+      "stage": "agent-tested",
+      "evidence": "unit test CourseHoldTest.arrival; throttle cut never seen on a moving ship",
+      "by": "agent",
+      "date": "2026-12-17",
+      "source": ""
+    },
+    {
+      "id": "aground-stall-stop",
+      "name": "Stop when the ship runs aground or stalls",
+      "stage": "agent-tested",
+      "evidence": "unit test StallDetectorTest; never seen on a ship",
+      "by": "agent",
+      "date": "2026-12-17",
+      "source": ""
+    },
+    {
+      "id": "terrain-ahead-stop",
+      "name": "Stop with solid land dead ahead",
+      "stage": "built",
+      "evidence": "a false obstacle-ahead stop near coast was seen in the 2026-12-16 retest (docs/INCIDENTS.md)",
+      "by": "agent",
+      "date": "2026-12-17",
+      "source": ""
+    },
+    {
+      "id": "wheel-touch-override",
+      "name": "Taking the wheel disengages the autopilot",
+      "stage": "built",
+      "evidence": "none of the behaviours could be tested because no propulsion was proven (docs/INCIDENTS.md 2026-12-16)",
+      "by": "agent",
+      "date": "2026-12-17",
+      "source": ""
+    },
+    {
+      "id": "auto-invert",
+      "name": "It learns if your wheel is geared the other way and flips; /autopilot invert by hand",
+      "stage": "agent-tested",
+      "evidence": "unit test SteerLearnerTest (flips after turning away, never on correct wiring, gives up after max flips)",
+      "by": "agent",
+      "date": "2026-12-17",
+      "source": ""
+    },
+    {
+      "id": "course-saved",
+      "name": "The course is remembered through a log off",
+      "stage": "built",
+      "evidence": "",
+      "by": "agent",
+      "date": "2026-12-17",
+      "source": ""
+    },
+    {
+      "id": "sails-on-atmospherics-ships",
+      "name": "Works on ships that sail in this pack (Create Atmospherics buoyancy, rudder under the wheel)",
+      "stage": "built",
+      "evidence": "Atmospherics ship floats and the rudder turns it the right way (heading 178 to 163 in 60 s) but no propulsion was proven; parked 2026-12-16 (docs/INCIDENTS.md, docs/publish/MODS.tsv). Create Aeronautics/Sable alone have no water physics",
+      "by": "agent",
+      "date": "2026-12-17",
+      "source": ""
+    }
+  ],
+  "override": null
+}

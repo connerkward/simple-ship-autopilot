@@ -1,5 +1,6 @@
-// create-boat-autopilot (tradewind_boat_autopilot): /autopilot for Small Ships (NeoForge 1.21.1). Compiles against the
-// unmodified Small Ships jar, which scripts/fetch-libs.sh downloads (sha512-checked) into libs/. Not committed or bundled.
+// create-boat-autopilot (tradewind_boat_autopilot): autopilot for Create Aeronautics / Sable ships (NeoForge 1.21.1). Compiles
+// against the unmodified Create, Sable and Create Aeronautics (Simulated) jars, which scripts/fetch-libs.sh downloads
+// (sha512-checked) into libs/. Not committed or bundled.
 
 plugins {
     id 'java-library'
@@ -17,19 +18,27 @@ neoForge {
     mods { "${mod_id}" { sourceSet(sourceSets.main) } }
 }
 
-def smallShipsJar = file('libs/smallships-neoforge-1.21.1-2.0.2.jar')
+def libJars = files(
+        'libs/create-1.21.1-6.0.10.jar',
+        'libs/sable-neoforge-1.21.1-2.0.6.jar',
+        'libs/nested/dev.simulated_team.simulated.simulated-neoforge-1.21.1-1.3.3.jar',
+        'libs/nested/sable-companion-common-1.21.1-1.6.0.jar',
+        'libs/nested/veil-neoforge-1.21.1-4.3.2.jar',
+        'libs/nested/flywheel-neoforge-1.21.1-1.0.6.jar',
+        'libs/nested/ponder-neoforge-1.0.82+mc1.21.1.jar',
+        'libs/nested/Registrate-MC1.21-1.3.0+67.jar')
 
 repositories { mavenCentral() }
 
 dependencies {
-    compileOnly files(smallShipsJar)
+    compileOnly libJars
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 tasks.named('compileJava') {
     doFirst {
-        [smallShipsJar].each {
+        libJars.files.each {
             if (!it.exists()) throw new GradleException("Missing ${it}. Run scripts/fetch-libs.sh first.")
         }
     }

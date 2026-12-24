@@ -5,29 +5,32 @@ license="MIT"
 [[mods]]
 modId="${mod_id}"
 version="${mod_version}"
-displayName="Create: Simple Boat Autopilot"
+displayName="Create: Simple Ship Autopilot"
 authors="Conner Ward"
-credits="Ships and helm physics: Small Ships by talhanation. No code or assets from it are included."
-description='''/autopilot holds a Small Ships hull on a compass heading, or on the straight line to a point, so the crew can leave the
-helm. W/S still trim the sails; A or D takes the wheel back. No pathfinding. Install on server and client.'''
-
-[[mixins]]
-config="tradewind_boat_autopilot.mixins.json"
+credits="Ships, steering wheel and navigation table: Create Aeronautics / Create Simulated by the Simulated Team, on Sable by ryanhcode. No code or assets from them are included."
+description='''Autopilot for Create Aeronautics and Sable ships. Put a map (or compass) in a Navigation Table and the ship steers its Steering Wheel
+towards the marker; or hold a heading, or fly to coordinates. Touch the wheel to take over. Stops on arrival, or when blocked or grounded. Server side only.'''
 
 [[dependencies.${mod_id}]]
-    modId="smallships"
+    modId="create"
     type="required"
-    versionRange="[2.0.2,)"
+    versionRange="[6.0.10,)"
     ordering="AFTER"
     side="BOTH"
 
-# Before the split the autopilot lived in smallships-atmospherics; both would register the same command and mixin.
 [[dependencies.${mod_id}]]
-    modId="tradewind_small_ships_wind"
-    type="incompatible"
-    versionRange="[,0.2.0)"
-    reason="smallships-atmospherics before 0.2.0 still contains the autopilot; update it"
-    ordering="NONE"
+    modId="sable"
+    type="required"
+    versionRange="[2.0.0,3.0.0)"
+    ordering="AFTER"
+    side="BOTH"
+
+# Create Simulated (shipped inside Create Aeronautics) holds the Navigation Table, Steering Wheel and Throttle Lever.
+[[dependencies.${mod_id}]]
+    modId="simulated"
+    type="required"
+    versionRange="[1.3.0,)"
+    ordering="AFTER"
     side="BOTH"
 
 [[dependencies.${mod_id}]]

@@ -1,12 +1,12 @@
 {
   "mod_id": "tradewind_boat_autopilot",
-  "display_name": "Create: Simple Boat Autopilot",
-  "slug": "simple-boat-autopilot",
-  "summary": "/autopilot holds a Small Ships hull on a compass heading or the straight line to a point, so the crew can leave the helm. No pathfinding.",
+  "display_name": "Create: Simple Ship Autopilot",
+  "slug": "simple-ship-autopilot",
+  "summary": "Autopilot for Create Aeronautics and Sable ships: put a map in the Navigation Table and the ship steers its wheel to the marker. Take the wheel to override.",
   "license_id": "MIT",
   "version_from": "gradle.properties",
   "jar": "build/libs/create-boat-autopilot-neoforge-1.21.1-{version}.jar",
-  "client_side": "required",
+  "client_side": "optional",
   "server_side": "required",
   "modrinth_categories": [
     "transportation",
@@ -17,15 +17,27 @@
   ],
   "dependencies": [
     {
-      "name": "Small Ships",
-      "modrinth": "small-ships",
-      "curseforge": "small-ships",
+      "name": "Create Aeronautics",
+      "modrinth": "create-aeronautics",
+      "curseforge": "create-aeronautics",
+      "type": "required"
+    },
+    {
+      "name": "Sable",
+      "modrinth": "sable",
+      "curseforge": "sable",
+      "type": "required"
+    },
+    {
+      "name": "Create",
+      "modrinth": "create",
+      "curseforge": "create",
       "type": "required"
     }
   ],
   "links": {
-    "source": "https://github.com/connerkward/simple-boat-autopilot",
-    "issues": "https://github.com/connerkward/simple-boat-autopilot/issues"
+    "source": "https://github.com/connerkward/simple-ship-autopilot",
+    "issues": "https://github.com/connerkward/simple-ship-autopilot/issues"
   },
   "listing": {
     "modrinth": "publish/MODRINTH.md",
@@ -41,5 +53,6 @@
       "libs/**"
     ],
     "jar_exclude": []
-  }
+  },
+  "tagline": "Set a course on the map; your airship sails itself"
 }

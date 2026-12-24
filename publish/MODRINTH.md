@@ -2,46 +2,46 @@
 made_by: "Conner Ward via Opus 5.5 2026"
 ---
 
-# Modrinth listing: Create: Simple Boat Autopilot
+# Modrinth listing: Create: Simple Ship Autopilot
 
 ## Project
-- Title: Create: Simple Boat Autopilot
-- Slug: `simple-boat-autopilot`
-- Summary: /autopilot holds a Small Ships hull on a compass heading or the straight line to a point, so the crew can leave the helm. No pathfinding.
+- Title: Create: Simple Ship Autopilot
+- Slug: `simple-ship-autopilot`
+- Summary: Autopilot for Create Aeronautics and Sable ships: put a map in the Navigation Table and the ship steers its wheel to the marker. Take the wheel to override.
 - Categories: transportation, utility
-- Environment: client_side required, server_side required
+- Environment: client_side optional, server_side required
 - License: MIT
-- Source and issues: https://github.com/connerkward/simple-boat-autopilot
+- Source and issues: https://github.com/connerkward/simple-ship-autopilot
 
 ## Version form
-- Version `1.0.0`; type: beta
+- Version `2.0.0`; type: beta
 - Loader NeoForge; game version 1.21.1
-- Dependencies: Small Ships (required)
+- Dependencies: Create Aeronautics, Sable, Create (required)
 
 ## Description (markdown body)
 
-Set the course, then leave the wheel.
+Pin a spot on the map and let the ship take you there.
 
-**Create: Simple Boat Autopilot** adds one command, `/autopilot`, for Small Ships. Hold the hull you stand on to a heading or to a point, and the crew is free to man the cannons, fish or fetch lunch.
+Long flights over open sea or sky are the part of an airship nobody builds for. Slide a marked map into the Navigation Table, tell the ship to follow it, and the Steering Wheel turns by itself while you walk the deck, tend the engines or plan the next landing. Grab the wheel and it is yours again at once.
 
-## Features
-- **Hold your heading.** `/autopilot on` keeps the course you are sailing right now.
-- **Any bearing.** `/autopilot heading <compass>` takes a compass bearing, 0 north, 90 east.
-- **Straight to a point.** `/autopilot to <x> <z>` steers the straight line there and furls the sails on arrival.
-- **Check or cancel.** `/autopilot status` and `/autopilot off`.
-- **Sails stay yours.** W and S still trim the sails; A or D takes the wheel back at once.
-- **Stops when it should.** It lets go when you steer, run aground, leave the water, sink or arrive. There is no pathfinding, so plot around islands yourself.
-- **Survives restarts.** The course is saved on the ship.
+<!-- gallery -->
+
+- **Sail to the marker.** The table's map, compass or lodestone is the destination; the ship swings round and keeps heading for it.
+- **Or just hold a heading.** Point the bow, say the bearing, and walk away.
+- **Fly to coordinates.** Type where you want to be.
+- **Your hands win.** Touch the wheel and the autopilot lets go.
+- **Stops when it should.** It cuts the throttle on arrival, or if the ship runs aground or has solid land dead ahead.
+- **Remembers the course** through a log off.
+
+## Getting started
+1. Build a ship with a Steering Wheel and a Navigation Table, and gear the wheel to your rudder or thrusters as usual.
+2. Put a marked map or compass in the table.
+3. Stand on deck facing the bow and run `/autopilot nav`. Use `/autopilot heading 90` for a plain bearing, `/autopilot to <x> <z>` for coordinates, `/autopilot off` to stop.
+
+If the ship turns the wrong way, it works that out and corrects itself; `/autopilot invert` does it by hand.
+
+## Works with
+Built for Create Aeronautics ships on Sable. It steers the wheel, so any rudder, vectoring propeller or other build you drive from that wheel works. Small Ships is not supported.
 
 ## Requirements
-- Minecraft 1.21.1, NeoForge 21.1+, Small Ships 2.0.2 or newer.
-- Install on both client and server.
-- Despite the name, Create is not needed. If you run Create: Atmospherics with boat physics, an optional compat hook keeps a crewless boat on course.
-
-## Config
-`serverconfig/tradewind_boat_autopilot-server.toml`: `enabled` turns the command off.
-
-## Good to know
-- You must be aboard a Small Ship to use the command.
-- Do not run it alongside Small Ships Wind (`tradewind_small_ships_wind`) older than 0.2.0, which still carries its own autopilot.
-- Part of **Tradewind**, mods for life on the road and at sea. Works on its own.
+Minecraft 1.21.1, NeoForge 21.1+, Create, Sable and Create Aeronautics. Install on the server; clients do not need it.
